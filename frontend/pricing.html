@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — CodeMentor AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+<style>
+  .pricing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px; align-items:start;}
+  .plan{padding:34px 28px; text-align:left; position:relative;}
+  .plan.featured{border-color:var(--cyan); box-shadow:0 0 40px -10px rgba(52,211,240,0.35); transform:scale(1.04);}
+  .plan .badge{
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+    background:linear-gradient(135deg, var(--cyan), var(--blue)); color:#04121c;
+    font-size:11.5px; font-weight:700; padding:6px 16px; border-radius:999px;
+    box-shadow:var(--glow-cyan);
+  }
+  .plan h3{font-family:var(--font-display); font-size:20px; margin:6px 0 4px;}
+  .plan .price{font-family:var(--font-display); font-size:42px; font-weight:700; margin:10px 0 4px;}
+  .plan .price span{font-size:14px; color:var(--muted); font-weight:400;}
+  .plan .desc{color:var(--muted); font-size:13.5px; margin-bottom:22px;}
+  .plan ul{list-style:none; padding:0; margin:0 0 26px;}
+  .plan li{display:flex; gap:10px; align-items:flex-start; font-size:13.5px; color:var(--text); margin-bottom:12px;}
+  .plan li .tick{color:var(--cyan); flex-shrink:0;}
+  .plan li.muted{color:var(--muted);}
+  .plan li.muted .tick{color:var(--muted);}
+  @media (max-width:900px){ .pricing-grid{grid-template-columns:1fr;} .plan.featured{transform:none;} }
+</style>
+</head>
+<body>
+
+<div id="loading-screen"><div class="loader-ring"></div><div class="loader-text">LOADING CODEMENTOR AI</div></div>
+<div id="page-transition"></div>
+<div id="scroll-progress"></div>
+<canvas id="particles"></canvas>
+
+<nav>
+  <div class="brand"><div class="brand-badge">🤖</div>CodeMentor AI</div>
+  <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="start-learning.html">Start Learning</a>
+    <a href="features.html">Features</a>
+    <a href="pricing.html" class="active">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+  <div class="nav-cta">
+    <a href="login.html" class="btn btn-ghost">Login</a>
+    <a href="signup.html" class="btn btn-solid">Sign Up</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="eyebrow">✦ Simple, Honest Pricing</div>
+  <h1>A plan for every stage of <span style="color:var(--cyan)">learning</span></h1>
+  <p>Start free. Upgrade only when you actually need more.</p>
+</div>
+
+<section style="padding-top:10px;">
+  <div class="pricing-grid">
+    <div class="plan glass-card reveal">
+      <h3>Free</h3>
+      <div class="price">$0<span> /month</span></div>
+      <div class="desc">Everything you need to try CodeMentor AI.</div>
+      <ul>
+        <li><span class="tick">✓</span> 20 AI questions per day</li>
+        <li><span class="tick">✓</span> Access to all language roadmaps</li>
+        <li><span class="tick">✓</span> Basic code explanations</li>
+        <li class="muted"><span class="tick">–</span> Code analysis & bug detection</li>
+        <li class="muted"><span class="tick">–</span> Interview preparation</li>
+      </ul>
+      <a href="signup.html" class="btn btn-outline" style="width:100%; text-align:center;">Start Free</a>
+    </div>
+
+    <div class="plan glass-card featured reveal">
+      <div class="badge">MOST POPULAR</div>
+      <h3>Student</h3>
+      <div class="price">$5<span> /month</span></div>
+      <div class="desc">Built for students who study every day.</div>
+      <ul>
+        <li><span class="tick">✓</span> Unlimited AI questions</li>
+        <li><span class="tick">✓</span> Full code analysis & bug detection</li>
+        <li><span class="tick">✓</span> Personalized learning roadmap</li>
+        <li><span class="tick">✓</span> Progress tracking & XP system</li>
+        <li class="muted"><span class="tick">–</span> Interview preparation</li>
+      </ul>
+      <a href="signup.html" class="btn btn-solid" style="width:100%; text-align:center;">Get Student Plan</a>
+    </div>
+
+    <div class="plan glass-card reveal">
+      <h3>Pro</h3>
+      <div class="price">$15<span> /month</span></div>
+      <div class="desc">For serious builders and job seekers.</div>
+      <ul>
+        <li><span class="tick">✓</span> Everything in Student</li>
+        <li><span class="tick">✓</span> Full interview preparation suite</li>
+        <li><span class="tick">✓</span> Project architecture guidance</li>
+        <li><span class="tick">✓</span> Priority AI response speed</li>
+        <li><span class="tick">✓</span> Early access to new features</li>
+      </ul>
+      <a href="signup.html" class="btn btn-outline" style="width:100%; text-align:center;">Get Pro Plan</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand"><div class="brand-badge">🤖</div>CodeMentor AI</div>
+      <p style="color:var(--muted); font-size:13px; max-width:280px;">Your AI programming tutor — instant help, every language, one platform.</p>
+      <div class="social-row">
+        <a href="#" aria-label="Twitter">🐦</a>
+        <a href="#" aria-label="GitHub">🐙</a>
+        <a href="#" aria-label="Discord">💬</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Product</h4>
+      <a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="start-learning.html">Roadmaps</a>
+    </div>
+    <div class="footer-col"><h4>Company</h4>
+      <a href="about.html">About</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col"><h4>Account</h4>
+      <a href="login.html">Login</a><a href="signup.html">Sign Up</a><a href="dashboard.html">Dashboard</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 CodeMentor AI. Your AI Programming Tutor.</div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top">↑</button>
+<a href="index.html#ai-tutor" id="fab-chat" aria-label="Chat with CodeMentor AI">💬</a>
+
+<script src="js/common.js"></script>
+</body>
+</html>

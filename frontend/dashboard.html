@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — CodeMentor AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+<style>
+  .dash-shell{display:grid; grid-template-columns:250px 1fr; min-height:calc(100vh - 76px);}
+  .sidebar{
+    border-right:1px solid var(--line); padding:26px 18px; position:sticky; top:76px; height:calc(100vh - 76px);
+  }
+  .side-link{
+    display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:10px;
+    color:var(--muted); font-size:14px; margin-bottom:4px; transition:background .2s, color .2s;
+  }
+  .side-link:hover{background:rgba(255,255,255,0.05); color:var(--text);}
+  .side-link.active{background:linear-gradient(135deg, rgba(76,139,255,0.16), rgba(139,107,240,0.1)); color:var(--text); border:1px solid rgba(76,139,255,0.3);}
+
+  .dash-main{padding:32px 40px;}
+  .dash-header{display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; flex-wrap:wrap; gap:16px;}
+  .dash-header h1{font-family:var(--font-display); font-size:24px; margin:0 0 4px;}
+  .dash-header p{color:var(--muted); font-size:13.5px; margin:0;}
+  .avatar-pill{display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.05); border:1px solid var(--line); padding:8px 14px 8px 8px; border-radius:999px;}
+  .avatar-pill .av{width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg, var(--cyan), var(--violet)); display:flex; align-items:center; justify-content:center; font-size:14px;}
+
+  .stat-cards{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:30px;}
+  .stat-card{padding:20px; text-align:center;}
+  .stat-card .num{font-family:var(--font-display); font-size:28px; font-weight:700;}
+  .stat-card .label{font-size:11.5px; color:var(--muted); margin-top:4px;}
+
+  .dash-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:22px;}
+  .panel{padding:26px;}
+  .panel h3{font-family:var(--font-display); font-size:16px; margin:0 0 18px;}
+
+  .progress-ring-wrap{display:flex; align-items:center; gap:20px; margin-bottom:18px;}
+  .ring-label{flex:1;}
+  .ring-label .name{font-size:14px; font-weight:600;}
+  .ring-label .sub{font-size:11.5px; color:var(--muted);}
+  svg.ring{transform:rotate(-90deg);}
+  .ring-bg{fill:none; stroke:var(--line); stroke-width:8;}
+  .ring-fg{fill:none; stroke-width:8; stroke-linecap:round; transition:stroke-dashoffset 1.2s ease;}
+  .ring-text{transform:rotate(90deg); transform-origin:center; font-family:var(--font-display); font-size:13px; font-weight:700; fill:var(--text);}
+
+  .xp-bar-wrap{margin-bottom:8px;}
+  .xp-top{display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); margin-bottom:8px;}
+  .xp-bar{height:10px; border-radius:6px; background:var(--line); overflow:hidden;}
+  .xp-fill{height:100%; border-radius:6px; background:linear-gradient(90deg, var(--blue), var(--cyan)); width:0%; transition:width 1.2s ease;}
+
+  .badge-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
+  .badge{text-align:center; padding:14px 6px; border-radius:14px; background:rgba(255,255,255,0.03); border:1px solid var(--line);}
+  .badge .ic{font-size:24px; margin-bottom:6px;}
+  .badge .nm{font-size:10.5px; color:var(--muted);}
+  .badge.locked{opacity:0.35;}
+
+  .continue-list{display:flex; flex-direction:column; gap:12px;}
+  .continue-item{display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid var(--line);}
+  .continue-item .nm{font-size:13.5px; font-weight:600;}
+  .continue-item .sub{font-size:11.5px; color:var(--muted);}
+
+  @media (max-width:1000px){
+    .dash-shell{grid-template-columns:1fr;}
+    .sidebar{position:static; height:auto; display:flex; overflow-x:auto; gap:6px; border-right:none; border-bottom:1px solid var(--line);}
+    .side-link{white-space:nowrap;}
+    .stat-cards{grid-template-columns:1fr 1fr;}
+    .dash-grid{grid-template-columns:1fr;}
+    .badge-grid{grid-template-columns:repeat(4,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<div id="loading-screen"><div class="loader-ring"></div><div class="loader-text">LOADING CODEMENTOR AI</div></div>
+<div id="page-transition"></div>
+<div id="scroll-progress"></div>
+<canvas id="particles"></canvas>
+
+<nav>
+  <div class="brand"><div class="brand-badge">🤖</div>CodeMentor AI</div>
+  <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="start-learning.html">Start Learning</a>
+    <a href="features.html">Features</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="dashboard.html" class="active">Dashboard</a>
+  </div>
+  <div class="nav-cta">
+    <div class="avatar-pill"><div class="av">👤</div>Fahad</div>
+  </div>
+</nav>
+
+<div class="dash-shell">
+  <aside class="sidebar">
+    <div class="side-link active">📊 Dashboard</div>
+    <div class="side-link">💬 AI Chat</div>
+    <div class="side-link">🧩 Practice</div>
+    <div class="side-link">📝 Quizzes</div>
+    <div class="side-link">🔍 Code Review</div>
+    <div class="side-link">🗺️ Roadmaps</div>
+    <div class="side-link">⚙️ Settings</div>
+    <div class="side-link">🚪 Logout</div>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-header reveal in">
+      <div>
+        <h1>Welcome back, Fahad 👋</h1>
+        <p>Keep learning, keep growing.</p>
+      </div>
+      <a href="index.html#ai-tutor" class="btn btn-solid">Ask AI Tutor</a>
+    </div>
+
+    <div class="stat-cards">
+      <div class="stat-card glass-card reveal"><div class="num" style="color:var(--cyan);">128</div><div class="label">QUESTIONS ASKED</div></div>
+      <div class="stat-card glass-card reveal"><div class="num" style="color:#ff9d4c;">12 🔥</div><div class="label">DAY STREAK</div></div>
+      <div class="stat-card glass-card reveal"><div class="num" style="color:var(--violet);">24</div><div class="label">BADGES EARNED</div></div>
+      <div class="stat-card glass-card reveal"><div class="num" style="color:#4ade80;">87%</div><div class="label">AVERAGE SCORE</div></div>
+    </div>
+
+    <div class="dash-grid">
+      <div>
+        <div class="panel glass-card reveal" style="margin-bottom:22px;">
+          <h3>Course Progress</h3>
+          <div class="progress-ring-wrap">
+            <svg class="ring" width="90" height="90" viewBox="0 0 90 90">
+              <circle class="ring-bg" cx="45" cy="45" r="38"></circle>
+              <circle class="ring-fg" cx="45" cy="45" r="38" stroke="#34d3f0" stroke-dasharray="238.7" stroke-dashoffset="238.7" data-pct="72"></circle>
+              <text x="45" y="49" text-anchor="middle" class="ring-text">72%</text>
+            </svg>
+            <div class="ring-label"><div class="name">C++ Fundamentals</div><div class="sub">18 of 25 lessons complete</div></div>
+          </div>
+          <div class="progress-ring-wrap">
+            <svg class="ring" width="90" height="90" viewBox="0 0 90 90">
+              <circle class="ring-bg" cx="45" cy="45" r="38"></circle>
+              <circle class="ring-fg" cx="45" cy="45" r="38" stroke="#8b6bf0" stroke-dasharray="238.7" stroke-dashoffset="238.7" data-pct="40"></circle>
+              <text x="45" y="49" text-anchor="middle" class="ring-text">40%</text>
+            </svg>
+            <div class="ring-label"><div class="name">Python for AI</div><div class="sub">8 of 20 lessons complete</div></div>
+          </div>
+        </div>
+
+        <div class="panel glass-card reveal">
+          <h3>Continue Learning</h3>
+          <div class="continue-list">
+            <div class="continue-item"><div><div class="nm">C++ Pointers</div><div class="sub">Continue from last time</div></div><a href="start-learning.html" class="btn btn-outline">Continue</a></div>
+            <div class="continue-item"><div><div class="nm">Try solving a problem in Java</div><div class="sub">AI suggestion</div></div><a href="start-learning.html" class="btn btn-outline">Solve Now</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel glass-card reveal" style="margin-bottom:22px;">
+          <h3>Level &amp; XP</h3>
+          <div class="xp-bar-wrap">
+            <div class="xp-top"><span>Level 7</span><span>2,150 / 3,000 XP</span></div>
+            <div class="xp-bar"><div class="xp-fill" data-pct="72"></div></div>
+          </div>
+          <p style="color:var(--muted); font-size:12px; margin:10px 0 0;">850 XP to Level 8</p>
+        </div>
+
+        <div class="panel glass-card reveal">
+          <h3>Badges</h3>
+          <div class="badge-grid">
+            <div class="badge"><div class="ic">🔥</div><div class="nm">7-Day Streak</div></div>
+            <div class="badge"><div class="ic">🧠</div><div class="nm">Quick Learner</div></div>
+            <div class="badge"><div class="ic">🐞</div><div class="nm">Bug Hunter</div></div>
+            <div class="badge"><div class="ic">💯</div><div class="nm">Perfect Quiz</div></div>
+            <div class="badge locked"><div class="ic">🏆</div><div class="nm">30-Day Streak</div></div>
+            <div class="badge locked"><div class="ic">🚀</div><div class="nm">Project Shipped</div></div>
+            <div class="badge locked"><div class="ic">🌐</div><div class="nm">Polyglot</div></div>
+            <div class="badge locked"><div class="ic">👑</div><div class="nm">Top 1%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<button id="back-to-top" aria-label="Back to top">↑</button>
+<a href="index.html#ai-tutor" id="fab-chat" aria-label="Chat with CodeMentor AI">💬</a>
+
+<script src="js/common.js"></script>
+<script>
+  // Animate circular progress rings and XP bar once visible
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.querySelectorAll('.ring-fg').forEach(circle => {
+        const pct = parseFloat(circle.dataset.pct);
+        const circumference = 238.7;
+        const offset = circumference - (pct/100)*circumference;
+        requestAnimationFrame(() => { circle.style.strokeDashoffset = offset; });
+      });
+      entry.target.querySelectorAll('.xp-fill').forEach(bar => {
+        requestAnimationFrame(() => { bar.style.width = bar.dataset.pct + '%'; });
+      });
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.panel').forEach(p => io.observe(p));
+</script>
+</body>
+</html>

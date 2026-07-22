@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — CodeMentor AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+<style>
+  body{min-height:100vh;}
+  .auth-wrap{
+    min-height:calc(100vh - 76px); display:flex; align-items:center; justify-content:center;
+    padding:60px 24px; position:relative; z-index:1;
+  }
+  .auth-card{
+    width:100%; max-width:420px; padding:40px 36px; position:relative;
+  }
+  .auth-card h1{font-family:var(--font-display); font-size:26px; margin:0 0 8px; text-align:center;}
+  .auth-card .sub{text-align:center; color:var(--muted); font-size:13.5px; margin-bottom:30px;}
+
+  .fgroup{position:relative; margin-bottom:22px;}
+  .fgroup input{
+    width:100%; background:rgba(255,255,255,0.05); border:1px solid var(--line); border-radius:10px;
+    padding:16px 14px 8px; color:var(--text); font-size:14px; font-family:var(--font-body); outline:none;
+    transition:border-color .25s, box-shadow .25s;
+  }
+  .fgroup label{
+    position:absolute; left:14px; top:15px; color:var(--muted); font-size:14px;
+    pointer-events:none; transition:all .2s ease; background:transparent;
+  }
+  .fgroup input:focus, .fgroup input:not(:placeholder-shown){border-color:var(--cyan); box-shadow:0 0 0 3px rgba(52,211,240,0.15);}
+  .fgroup input:focus + label, .fgroup input:not(:placeholder-shown) + label{
+    top:6px; font-size:10.5px; color:var(--cyan);
+  }
+
+  .row-between{display:flex; justify-content:space-between; align-items:center; font-size:12.5px; margin-bottom:24px;}
+  .row-between a{color:var(--cyan);}
+  .row-between label{color:var(--muted); display:flex; align-items:center; gap:6px;}
+
+  .divider{display:flex; align-items:center; gap:12px; color:var(--muted); font-size:12px; margin:22px 0;}
+  .divider::before, .divider::after{content:''; flex:1; height:1px; background:var(--line);}
+
+  .social-btn{
+    width:100%; display:flex; align-items:center; justify-content:center; gap:10px;
+    padding:12px; border-radius:10px; border:1px solid var(--line); background:rgba(255,255,255,0.04);
+    color:var(--text); font-size:13.5px; font-weight:600; margin-bottom:12px; cursor:pointer;
+    transition:transform .2s, border-color .2s;
+  }
+  .social-btn:hover{transform:translateY(-2px); border-color:var(--cyan);}
+
+  .bottom-link{text-align:center; font-size:13px; color:var(--muted); margin-top:22px;}
+  .bottom-link a{color:var(--cyan); font-weight:600;}
+
+  .float-shape{position:absolute; border-radius:50%; filter:blur(50px); opacity:0.35; animation:floatShape 8s ease-in-out infinite;}
+  @keyframes floatShape{0%,100%{transform:translate(0,0);} 50%{transform:translate(20px,-24px);}}
+</style>
+</head>
+<body>
+
+<div id="loading-screen"><div class="loader-ring"></div><div class="loader-text">LOADING CODEMENTOR AI</div></div>
+<div id="page-transition"></div>
+<canvas id="particles"></canvas>
+
+<nav>
+  <div class="brand"><div class="brand-badge">🤖</div>CodeMentor AI</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="features.html">Features</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+  </div>
+  <div class="nav-cta">
+    <a href="signup.html" class="btn btn-solid">Sign Up</a>
+  </div>
+</nav>
+
+<div class="auth-wrap">
+  <div class="float-shape" style="width:260px; height:260px; background:var(--blue); top:8%; left:6%;"></div>
+  <div class="float-shape" style="width:220px; height:220px; background:var(--violet); bottom:10%; right:8%; animation-delay:2s;"></div>
+
+  <form class="auth-card glass-card reveal in" id="login-form" novalidate>
+    <div class="brand-badge" style="margin:0 auto 18px; width:48px; height:48px; font-size:22px;">🤖</div>
+    <h1>Welcome back</h1>
+    <div class="sub">Log in to continue your learning journey.</div>
+
+    <div class="fgroup">
+      <input type="email" id="login-email" placeholder=" " required />
+      <label for="login-email">Email address</label>
+    </div>
+    <div class="fgroup">
+      <input type="password" id="login-password" placeholder=" " required />
+      <label for="login-password">Password</label>
+    </div>
+
+    <div class="row-between">
+      <label><input type="checkbox" /> Remember me</label>
+      <a href="#" id="forgot-link">Forgot password?</a>
+    </div>
+
+    <button type="submit" class="btn btn-solid" style="width:100%;">Login</button>
+
+    <div class="divider">or continue with</div>
+    <div class="social-btn" id="google-btn">🔴 Continue with Google</div>
+    <div class="social-btn" id="github-btn">⚫ Continue with GitHub</div>
+
+    <div class="bottom-link">Don't have an account? <a href="signup.html">Create one</a></div>
+  </form>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+  const form = document.getElementById('login-form');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('login-email').value.trim();
+    const pass = document.getElementById('login-password').value;
+    if (!email || !pass){
+      showToast('Please fill in both fields.');
+      return;
+    }
+    // Demo-only flow: this project's backend currently only exposes /api/chat,
+    // there is no real authentication endpoint wired up yet.
+    showToast('Logged in! Redirecting to your dashboard...');
+    setTimeout(() => { window.location.href = 'dashboard.html'; }, 900);
+  });
+
+  document.getElementById('forgot-link').addEventListener('click', (e) => {
+    e.preventDefault();
+    showToast('Password reset isn\'t wired up yet — this is a UI demo.');
+  });
+  document.getElementById('google-btn').addEventListener('click', () => showToast('Google login isn\'t connected yet — UI demo only.'));
+  document.getElementById('github-btn').addEventListener('click', () => showToast('GitHub login isn\'t connected yet — UI demo only.'));
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features — CodeMentor AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+<style>
+  .feat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .feat-card{
+    padding:32px; position:relative; overflow:hidden;
+  }
+  .feat-card .icon{
+    width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    background:rgba(76,139,255,0.12); border:1px solid rgba(76,139,255,0.3); font-size:24px; margin-bottom:20px;
+  }
+  .feat-card h3{margin:0 0 10px; font-size:18px; font-family:var(--font-display);}
+  .feat-card p{margin:0; color:var(--muted); font-size:14px; line-height:1.6;}
+  .feat-card::before{
+    content:''; position:absolute; inset:0; border-radius:20px; padding:1px;
+    background:linear-gradient(135deg, var(--card-color, var(--blue)), transparent 60%);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude;
+    opacity:0; transition:opacity .3s;
+  }
+  .feat-card:hover::before{opacity:1;}
+  .feat-card:hover .icon{box-shadow:0 0 24px var(--card-color, var(--blue));}
+  @media (max-width:900px){ .feat-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:600px){ .feat-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<div id="loading-screen"><div class="loader-ring"></div><div class="loader-text">LOADING CODEMENTOR AI</div></div>
+<div id="page-transition"></div>
+<div id="scroll-progress"></div>
+<canvas id="particles"></canvas>
+
+<nav>
+  <div class="brand"><div class="brand-badge">🤖</div>CodeMentor AI</div>
+  <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="start-learning.html">Start Learning</a>
+    <a href="features.html" class="active">Features</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+  <div class="nav-cta">
+    <a href="login.html" class="btn btn-ghost">Login</a>
+    <a href="signup.html" class="btn btn-solid">Sign Up</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="eyebrow">✦ Everything CodeMentor AI Can Do</div>
+  <h1>Features built for <span style="color:var(--cyan)">real</span> learning</h1>
+  <p>From instant explanations to interview prep — every tool is designed to get you unstuck and moving forward.</p>
+</div>
+
+<section>
+  <div class="feat-grid">
+    <div class="feat-card glass-card reveal" style="--card-color:#34d3f0">
+      <div class="icon">🧠</div>
+      <h3>AI Programming Tutor</h3>
+      <p>Ask any question in plain English and get a clear, step-by-step explanation tailored to your level.</p>
+    </div>
+    <div class="feat-card glass-card reveal" style="--card-color:#4c8bff">
+      <div class="icon">🔍</div>
+      <h3>Code Analysis</h3>
+      <p>Paste a snippet and get a breakdown of what it does, where it's inefficient, and how to improve it.</p>
+    </div>
+    <div class="feat-card glass-card reveal" style="--card-color:#ff4fc3">
+      <div class="icon">🐞</div>
+      <h3>Bug Detection</h3>
+      <p>Spot logic errors, off-by-one mistakes, and edge cases before they cost you an afternoon of debugging.</p>
+    </div>
+    <div class="feat-card glass-card reveal" style="--card-color:#8b6bf0">
+      <div class="icon">🧭</div>
+      <h3>Project Guidance</h3>
+      <p>Get architecture advice and next-step suggestions when you're building something real, not just following a tutorial.</p>
+    </div>
+    <div class="feat-card glass-card reveal" style="--card-color:#34d3f0">
+      <div class="icon">🎯</div>
+      <h3>Personalized Learning</h3>
+      <p>CodeMentor AI adjusts explanations and pacing based on what you already know and where you get stuck.</p>
+    </div>
+    <div class="feat-card glass-card reveal" style="--card-color:#4c8bff">
+      <div class="icon">🗺️</div>
+      <h3>Programming Roadmaps</h3>
+      <p>Structured beginner → advanced paths for C++, Python, JavaScript, and more — with clear milestones.</p>
+    </div>
+    <div class="feat-card glass-card reveal" style="--card-color:#ff4fc3">
+      <div class="icon">💡</div>
+      <h3>AI Explanations</h3>
+      <p>Every answer includes the "why," not just the "what" — so concepts actually stick.</p>
+    </div>
+    <div class="feat-card glass-card reveal" style="--card-color:#8b6bf0">
+      <div class="icon">🌐</div>
+      <h3>Multi-Language Support</h3>
+      <p>C++, Python, Java, JavaScript, TypeScript, C#, SQL, PHP, Go — one tutor for every language you're learning.</p>
+    </div>
+    <div class="feat-card glass-card reveal" style="--card-color:#34d3f0">
+      <div class="icon">💼</div>
+      <h3>Interview Preparation</h3>
+      <p>Practice common technical interview questions with instant feedback on your approach and code quality.</p>
+    </div>
+  </div>
+</section>
+
+<section style="text-align:center; padding-top:0;">
+  <a href="signup.html" class="btn btn-solid btn-lg">Get Started Free</a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand"><div class="brand-badge">🤖</div>CodeMentor AI</div>
+      <p style="color:var(--muted); font-size:13px; max-width:280px;">Your AI programming tutor — instant help, every language, one platform.</p>
+      <div class="social-row">
+        <a href="#" aria-label="Twitter">🐦</a>
+        <a href="#" aria-label="GitHub">🐙</a>
+        <a href="#" aria-label="Discord">💬</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Product</h4>
+      <a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="start-learning.html">Roadmaps</a>
+    </div>
+    <div class="footer-col"><h4>Company</h4>
+      <a href="about.html">About</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col"><h4>Account</h4>
+      <a href="login.html">Login</a><a href="signup.html">Sign Up</a><a href="dashboard.html">Dashboard</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 CodeMentor AI. Your AI Programming Tutor.</div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top">↑</button>
+<a href="index.html#ai-tutor" id="fab-chat" aria-label="Chat with CodeMentor AI">💬</a>
+
+<script src="js/common.js"></script>
+</body>
+</html>

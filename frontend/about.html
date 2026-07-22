@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — CodeMentor AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+<style>
+  .mv-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .mv-card{padding:32px;}
+  .mv-card h3{font-family:var(--font-display); font-size:20px; margin:0 0 12px; color:var(--cyan);}
+  .mv-card p{color:var(--muted); font-size:14.5px; line-height:1.7; margin:0;}
+
+  .stats-row{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; text-align:center;}
+  .stat-box{padding:26px 10px;}
+  .stat-box .num{font-family:var(--font-display); font-size:38px; font-weight:700; color:var(--cyan);}
+  .stat-box .label{font-size:12px; color:var(--muted); margin-top:6px; letter-spacing:0.5px;}
+
+  .timeline{position:relative; max-width:760px; margin:0 auto; padding-left:30px;}
+  .timeline::before{content:''; position:absolute; left:8px; top:6px; bottom:6px; width:2px; background:linear-gradient(var(--blue), var(--violet));}
+  .t-item{position:relative; padding-bottom:38px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-dot{position:absolute; left:-30px; top:2px; width:18px; height:18px; border-radius:50%; background:var(--cyan); box-shadow:0 0 12px var(--cyan); border:3px solid var(--bg-deep);}
+  .t-item h4{margin:0 0 6px; font-family:var(--font-display); font-size:16px;}
+  .t-item p{margin:0; color:var(--muted); font-size:13.5px; line-height:1.6;}
+
+  @media (max-width:900px){ .mv-grid{grid-template-columns:1fr;} .stats-row{grid-template-columns:1fr 1fr;} }
+</style>
+</head>
+<body>
+
+<div id="loading-screen"><div class="loader-ring"></div><div class="loader-text">LOADING CODEMENTOR AI</div></div>
+<div id="page-transition"></div>
+<div id="scroll-progress"></div>
+<canvas id="particles"></canvas>
+
+<nav>
+  <div class="brand"><div class="brand-badge">🤖</div>CodeMentor AI</div>
+  <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="start-learning.html">Start Learning</a>
+    <a href="features.html">Features</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html" class="active">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+  <div class="nav-cta">
+    <a href="login.html" class="btn btn-ghost">Login</a>
+    <a href="signup.html" class="btn btn-solid">Sign Up</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="eyebrow">✦ Our Story</div>
+  <h1>Why <span style="color:var(--cyan)">CodeMentor AI</span> exists</h1>
+  <p>Built on a simple belief: nobody should have to learn to code completely alone.</p>
+</div>
+
+<section style="padding-top:10px;">
+  <div class="mv-grid">
+    <div class="mv-card glass-card reveal">
+      <h3>Mission</h3>
+      <p>To make expert-level programming help available instantly, to anyone, regardless of budget, timezone, or access to a mentor.</p>
+    </div>
+    <div class="mv-card glass-card reveal">
+      <h3>Vision</h3>
+      <p>A world where the gap between "stuck" and "understanding" is measured in seconds — not days spent waiting for office hours.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>By the <span class="grad">numbers</span></h2>
+  </div>
+  <div class="stats-row">
+    <div class="stat-box glass-card reveal"><div class="num"><span data-count="10" data-suffix="+">0</span></div><div class="label">LANGUAGES SUPPORTED</div></div>
+    <div class="stat-box glass-card reveal"><div class="num"><span data-count="24" data-suffix="/7">0</span></div><div class="label">AVAILABILITY</div></div>
+    <div class="stat-box glass-card reveal"><div class="num"><span data-count="0" data-suffix="s">0</span></div><div class="label">AVERAGE WAIT TIME</div></div>
+    <div class="stat-box glass-card reveal"><div class="num"><span data-count="100" data-suffix="%">0</span></div><div class="label">FOCUSED ON LEARNING</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Where we're <span class="grad">headed</span></h2>
+  </div>
+  <div class="timeline">
+    <div class="t-item reveal">
+      <div class="t-dot"></div>
+      <h4>The idea</h4>
+      <p>CodeMentor AI started as a simple question: what if every learner had a patient, always-available tutor?</p>
+    </div>
+    <div class="t-item reveal">
+      <div class="t-dot"></div>
+      <h4>The first prototype</h4>
+      <p>An AI chat tutor connected to a real language model, wrapped in a platform built around programming roadmaps.</p>
+    </div>
+    <div class="t-item reveal">
+      <div class="t-dot"></div>
+      <h4>Now</h4>
+      <p>A growing set of tools — code analysis, bug detection, and personalized roadmaps — all in one place.</p>
+    </div>
+    <div class="t-item reveal">
+      <div class="t-dot"></div>
+      <h4>What's next</h4>
+      <p>Deeper progress tracking, real interview simulations, and a learning path that adapts in real time.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand"><div class="brand-badge">🤖</div>CodeMentor AI</div>
+      <p style="color:var(--muted); font-size:13px; max-width:280px;">Your AI programming tutor — instant help, every language, one platform.</p>
+      <div class="social-row">
+        <a href="#" aria-label="Twitter">🐦</a>
+        <a href="#" aria-label="GitHub">🐙</a>
+        <a href="#" aria-label="Discord">💬</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Product</h4>
+      <a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="start-learning.html">Roadmaps</a>
+    </div>
+    <div class="footer-col"><h4>Company</h4>
+      <a href="about.html">About</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col"><h4>Account</h4>
+      <a href="login.html">Login</a><a href="signup.html">Sign Up</a><a href="dashboard.html">Dashboard</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 CodeMentor AI. Your AI Programming Tutor.</div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top">↑</button>
+<a href="index.html#ai-tutor" id="fab-chat" aria-label="Chat with CodeMentor AI">💬</a>
+
+<script src="js/common.js"></script>
+<script>animateCounters('.num span[data-count]');</script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</body>
+</html>

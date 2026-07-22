@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start Learning — CodeMentor AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+<style>
+  .sl-hero{
+    display:grid; grid-template-columns:1.1fr 0.9fr; align-items:center; gap:40px;
+    padding:100px 48px 60px; max-width:1280px; margin:0 auto;
+  }
+  .sl-hero h1{font-family:var(--font-display); font-size:clamp(30px,4vw,46px); font-weight:700; margin:0 0 18px; line-height:1.15;}
+  .sl-hero p{color:var(--muted); font-size:15.5px; max-width:480px; margin-bottom:28px;}
+  .mentor-orb{
+    width:220px; height:220px; margin:0 auto; border-radius:50%; position:relative;
+    background:radial-gradient(circle at 32% 30%, #7fd7f5, #2f6fed 55%, #121224 100%);
+    box-shadow:0 0 60px 14px rgba(76,139,255,0.4);
+    animation:orbFloat 4s ease-in-out infinite;
+    display:flex; align-items:center; justify-content:center; font-size:64px;
+  }
+  @keyframes orbFloat{0%,100%{transform:translateY(0) scale(1);} 50%{transform:translateY(-14px) scale(1.03);}}
+  .mentor-ring{position:absolute; border-radius:50%; border:1px solid rgba(52,211,240,0.35); top:50%; left:50%; transform:translate(-50%,-50%); animation:spin linear infinite;}
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+
+  .roadmap-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .rmap-card{padding:26px; position:relative;}
+  .rmap-card .top{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+  .rmap-card .lg-icon{width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:15px; color:#fff;}
+  .rmap-card h3{margin:0; font-size:16.5px;}
+  .rmap-card .duration{font-size:11.5px; color:var(--muted); margin-bottom:14px;}
+  .level-tags{display:flex; gap:6px; margin-bottom:14px;}
+  .level-tags span{font-size:10px; padding:4px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted);}
+  .level-tags span.active{border-color:var(--cyan); color:var(--cyan); background:rgba(52,211,240,0.08);}
+  .topics{font-size:12px; color:var(--muted); line-height:1.7; margin-bottom:16px;}
+  .rmap-progress{height:7px; border-radius:4px; background:var(--line); overflow:hidden; margin-bottom:8px;}
+  .rmap-progress-fill{height:100%; border-radius:4px; width:0%; transition:width 1.1s ease;}
+  .rmap-pct{font-size:11px; color:var(--muted);}
+
+  .quote-strip{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .quote-card{padding:24px; text-align:left;}
+  .quote-card .q{font-family:var(--font-display); font-size:15px; font-style:italic; margin-bottom:10px; color:var(--text);}
+  .quote-card .a{font-size:12px; color:var(--muted);}
+
+  .tips-list{display:flex; flex-direction:column; gap:14px; max-width:700px; margin:0 auto;}
+  .tip-row{display:flex; gap:14px; align-items:flex-start; padding:16px 18px;}
+  .tip-row .ic{font-size:20px;}
+  .tip-row .body h4{margin:0 0 4px; font-size:14px;}
+  .tip-row .body p{margin:0; color:var(--muted); font-size:12.5px;}
+
+  .achieve-strip{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .achieve-card{padding:24px; text-align:center;}
+  .achieve-card .ic{font-size:30px; margin-bottom:10px;}
+  .achieve-card h4{margin:0 0 6px; font-family:var(--font-display); font-size:15px;}
+  .achieve-card p{margin:0; color:var(--muted); font-size:12.5px;}
+
+  @media (max-width:1000px){
+    .sl-hero{grid-template-columns:1fr; text-align:center;}
+    .sl-hero p{margin-left:auto; margin-right:auto;}
+    .roadmap-grid{grid-template-columns:1fr 1fr;}
+    .quote-strip, .achieve-strip{grid-template-columns:1fr;}
+  }
+  @media (max-width:600px){ .roadmap-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<div id="loading-screen"><div class="loader-ring"></div><div class="loader-text">LOADING CODEMENTOR AI</div></div>
+<div id="page-transition"></div>
+<div id="scroll-progress"></div>
+<canvas id="particles"></canvas>
+
+<nav>
+  <div class="brand"><div class="brand-badge">🤖</div>CodeMentor AI</div>
+  <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="start-learning.html" class="active">Start Learning</a>
+    <a href="features.html">Features</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+  <div class="nav-cta">
+    <a href="login.html" class="btn btn-ghost">Login</a>
+    <a href="signup.html" class="btn btn-solid">Sign Up</a>
+  </div>
+</nav>
+
+<section class="sl-hero" style="padding-top:100px;">
+  <div>
+    <div class="eyebrow" style="display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; color:var(--cyan); background:rgba(52,211,240,0.08); border:1px solid rgba(52,211,240,0.3); padding:7px 14px; border-radius:999px; margin-bottom:22px;">✦ Your Learning Journey Starts Here</div>
+    <h1>Every expert was once a <span style="color:var(--cyan)">beginner</span>.</h1>
+    <p>Pick a language, follow a roadmap built from beginner to advanced, and let your AI tutor guide every step.</p>
+    <a href="#roadmaps" class="btn btn-solid btn-lg">Choose a Roadmap</a>
+  </div>
+  <div style="position:relative;">
+    <div class="mentor-ring" style="width:260px; height:260px;"></div>
+    <div class="mentor-ring" style="width:300px; height:300px; animation-direction:reverse; animation-duration:14s;"></div>
+    <div class="mentor-orb">🤖</div>
+  </div>
+</section>
+
+<section id="roadmaps">
+  <div class="section-head">
+    <h2>Programming <span class="grad">Roadmaps</span></h2>
+    <p>Structured paths, one language at a time.</p>
+  </div>
+  <div class="roadmap-grid" id="roadmap-grid"></div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Stay <span class="grad">Motivated</span></h2>
+  </div>
+  <div class="quote-strip">
+    <div class="quote-card glass-card reveal">
+      <div class="q">"Every bug is just feedback."</div>
+      <div class="a">— CodeMentor AI</div>
+    </div>
+    <div class="quote-card glass-card reveal">
+      <div class="q">"You don't have to see the whole staircase, just take the first step."</div>
+      <div class="a">— Martin Luther King Jr.</div>
+    </div>
+    <div class="quote-card glass-card reveal">
+      <div class="q">"First, solve the problem. Then, write the code."</div>
+      <div class="a">— John Johnson</div>
+    </div>
+  </div>
+
+  <div class="tips-list" style="margin-top:26px;">
+    <div class="tip-row glass-card reveal"><div class="ic">⏱️</div><div class="body"><h4>Daily Tip</h4><p>20 focused minutes a day beats 3 hours once a week — consistency compounds.</p></div></div>
+    <div class="tip-row glass-card reveal"><div class="ic">🧩</div><div class="body"><h4>Learning Tip</h4><p>Type out every example yourself. Copy-pasting skips the part where your brain actually learns.</p></div></div>
+    <div class="tip-row glass-card reveal"><div class="ic">🎯</div><div class="body"><h4>Focus Tip</h4><p>Stuck for more than 15 minutes? Ask your AI tutor — don't burn your motivation on one bug.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Track Your <span class="grad">Achievements</span></h2>
+    <p>Earn XP, unlock badges, and level up as you learn.</p>
+  </div>
+  <div class="achieve-strip">
+    <div class="achieve-card glass-card reveal"><div class="ic">⚡</div><h4>XP System</h4><p>Earn XP for every lesson, quiz, and problem you solve.</p></div>
+    <div class="achieve-card glass-card reveal"><div class="ic">🏅</div><h4>Badges</h4><p>Unlock badges for streaks, milestones, and perfect scores.</p></div>
+    <div class="achieve-card glass-card reveal"><div class="ic">📈</div><h4>Levels</h4><p>Level up as your XP grows — see your full progress on the dashboard.</p></div>
+  </div>
+  <div style="text-align:center; margin-top:30px;">
+    <a href="dashboard.html" class="btn btn-outline">View Your Dashboard</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand"><div class="brand-badge">🤖</div>CodeMentor AI</div>
+      <p style="color:var(--muted); font-size:13px; max-width:280px;">Your AI programming tutor — instant help, every language, one platform.</p>
+    </div>
+    <div class="footer-col"><h4>Product</h4>
+      <a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="start-learning.html">Roadmaps</a>
+    </div>
+    <div class="footer-col"><h4>Company</h4>
+      <a href="about.html">About</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col"><h4>Account</h4>
+      <a href="login.html">Login</a><a href="signup.html">Sign Up</a><a href="dashboard.html">Dashboard</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 CodeMentor AI. Your AI Programming Tutor.</div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top">↑</button>
+<a href="index.html#ai-tutor" id="fab-chat" aria-label="Chat with CodeMentor AI">💬</a>
+
+<script src="js/common.js"></script>
+<script>
+  const LANGS = [
+    { name:'C++', abbr:'C++', color:'#00599C', duration:'8 weeks', progress:72, topics:'Pointers · OOP · STL · Memory Management' },
+    { name:'Python', abbr:'Py', color:'#FFD43B', textColor:'#2b4a5e', duration:'6 weeks', progress:40, topics:'Syntax · Data Structures · Libraries · AI Basics' },
+    { name:'Java', abbr:'Jv', color:'#E4572E', duration:'8 weeks', progress:15, topics:'OOP · Collections · Multithreading · Spring Basics' },
+    { name:'JavaScript', abbr:'JS', color:'#F0DB4F', textColor:'#2b2b13', duration:'6 weeks', progress:55, topics:'DOM · Async · ES6+ · APIs' },
+    { name:'TypeScript', abbr:'TS', color:'#3178C6', duration:'4 weeks', progress:0, topics:'Types · Interfaces · Generics · Tooling' },
+    { name:'C#', abbr:'C#', color:'#68217A', duration:'7 weeks', progress:0, topics:'OOP · .NET · LINQ · Unity Basics' },
+    { name:'SQL', abbr:'SQL', color:'#00BCD4', duration:'3 weeks', progress:90, topics:'Queries · Joins · Indexing · Design' },
+    { name:'PHP', abbr:'PHP', color:'#787CB5', duration:'5 weeks', progress:0, topics:'Syntax · Forms · Sessions · MySQL' },
+    { name:'Go', abbr:'Go', color:'#00ADD8', duration:'5 weeks', progress:0, topics:'Concurrency · Structs · Interfaces · APIs' },
+  ];
+
+  const grid = document.getElementById('roadmap-grid');
+  LANGS.forEach((l, i) => {
+    const level = l.progress >= 70 ? 'Advanced' : l.progress >= 30 ? 'Intermediate' : 'Beginner';
+    const card = document.createElement('div');
+    card.className = 'rmap-card glass-card reveal';
+    card.innerHTML = `
+      <div class="top">
+        <div class="lg-icon" style="background:${l.color}; color:${l.textColor || '#fff'};">${l.abbr}</div>
+        <h3>${l.name}</h3>
+      </div>
+      <div class="duration">Estimated duration: ${l.duration}</div>
+      <div class="level-tags">
+        <span class="${level==='Beginner'?'active':''}">Beginner</span>
+        <span class="${level==='Intermediate'?'active':''}">Intermediate</span>
+        <span class="${level==='Advanced'?'active':''}">Advanced</span>
+      </div>
+      <div class="topics">${l.topics}</div>
+      <div class="rmap-progress"><div class="rmap-progress-fill" data-pct="${l.progress}" style="background:${l.color};"></div></div>
+      <div class="rmap-pct">${l.progress}% complete</div>
+    `;
+    grid.appendChild(card);
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.querySelectorAll('.rmap-progress-fill').forEach(bar => {
+        requestAnimationFrame(() => { bar.style.width = bar.dataset.pct + '%'; });
+      });
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.rmap-card').forEach(c => io.observe(c));
+</script>
+</body>
+</html>

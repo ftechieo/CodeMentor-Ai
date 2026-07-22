@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up — CodeMentor AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+<style>
+  body{min-height:100vh;}
+  .auth-wrap{min-height:calc(100vh - 76px); display:flex; align-items:center; justify-content:center; padding:60px 24px; position:relative; z-index:1;}
+  .auth-card{width:100%; max-width:440px; padding:40px 36px; position:relative;}
+  .auth-card h1{font-family:var(--font-display); font-size:26px; margin:0 0 8px; text-align:center;}
+  .auth-card .sub{text-align:center; color:var(--muted); font-size:13.5px; margin-bottom:26px;}
+
+  .fgroup{position:relative; margin-bottom:20px;}
+  .fgroup input{
+    width:100%; background:rgba(255,255,255,0.05); border:1px solid var(--line); border-radius:10px;
+    padding:16px 14px 8px; color:var(--text); font-size:14px; font-family:var(--font-body); outline:none;
+    transition:border-color .25s, box-shadow .25s;
+  }
+  .fgroup label{position:absolute; left:14px; top:15px; color:var(--muted); font-size:14px; pointer-events:none; transition:all .2s ease;}
+  .fgroup input:focus, .fgroup input:not(:placeholder-shown){border-color:var(--cyan); box-shadow:0 0 0 3px rgba(52,211,240,0.15);}
+  .fgroup input:focus + label, .fgroup input:not(:placeholder-shown) + label{top:6px; font-size:10.5px; color:var(--cyan);}
+  .fgroup.mismatch input{border-color:var(--magenta);}
+  .fgroup .hint{font-size:11.5px; color:var(--magenta); margin-top:6px; display:none;}
+  .fgroup.mismatch .hint{display:block;}
+
+  .strength-bar{height:5px; border-radius:3px; background:var(--line); margin-top:8px; overflow:hidden;}
+  .strength-fill{height:100%; width:0%; border-radius:3px; transition:width .3s ease, background .3s ease;}
+  .strength-label{font-size:11px; color:var(--muted); margin-top:5px;}
+
+  .bottom-link{text-align:center; font-size:13px; color:var(--muted); margin-top:20px;}
+  .bottom-link a{color:var(--cyan); font-weight:600;}
+
+  .float-shape{position:absolute; border-radius:50%; filter:blur(50px); opacity:0.35; animation:floatShape 8s ease-in-out infinite;}
+  @keyframes floatShape{0%,100%{transform:translate(0,0);} 50%{transform:translate(20px,-24px);}}
+
+  .success-overlay{
+    position:fixed; inset:0; background:rgba(5,8,16,0.85); backdrop-filter:blur(8px);
+    display:flex; align-items:center; justify-content:center; z-index:2000;
+    opacity:0; pointer-events:none; transition:opacity .3s;
+  }
+  .success-overlay.show{opacity:1; pointer-events:auto;}
+  .success-box{text-align:center;}
+  .success-check{
+    width:80px; height:80px; border-radius:50%; margin:0 auto 20px;
+    background:linear-gradient(135deg, var(--cyan), var(--blue)); display:flex; align-items:center; justify-content:center;
+    font-size:36px; box-shadow:var(--glow-cyan); animation:popIn .4s cubic-bezier(.2,1.4,.4,1);
+  }
+  @keyframes popIn{from{transform:scale(0);} to{transform:scale(1);}}
+  .success-box h2{font-family:var(--font-display); margin:0 0 8px;}
+  .success-box p{color:var(--muted); margin:0;}
+</style>
+</head>
+<body>
+
+<div id="loading-screen"><div class="loader-ring"></div><div class="loader-text">LOADING CODEMENTOR AI</div></div>
+<div id="page-transition"></div>
+<canvas id="particles"></canvas>
+
+<nav>
+  <div class="brand"><div class="brand-badge">🤖</div>CodeMentor AI</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="features.html">Features</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+  </div>
+  <div class="nav-cta">
+    <a href="login.html" class="btn btn-ghost">Login</a>
+  </div>
+</nav>
+
+<div class="auth-wrap">
+  <div class="float-shape" style="width:260px; height:260px; background:var(--violet); top:6%; right:8%;"></div>
+  <div class="float-shape" style="width:220px; height:220px; background:var(--magenta); bottom:8%; left:6%; animation-delay:2s;"></div>
+
+  <form class="auth-card glass-card reveal in" id="signup-form" novalidate>
+    <div class="brand-badge" style="margin:0 auto 18px; width:48px; height:48px; font-size:22px;">🤖</div>
+    <h1>Create your account</h1>
+    <div class="sub">Start learning with your AI programming tutor.</div>
+
+    <div class="fgroup">
+      <input type="text" id="su-name" placeholder=" " required />
+      <label for="su-name">Full name</label>
+    </div>
+    <div class="fgroup">
+      <input type="text" id="su-username" placeholder=" " required />
+      <label for="su-username">Username</label>
+    </div>
+    <div class="fgroup">
+      <input type="email" id="su-email" placeholder=" " required />
+      <label for="su-email">Email address</label>
+    </div>
+    <div class="fgroup">
+      <input type="password" id="su-password" placeholder=" " required />
+      <label for="su-password">Password</label>
+      <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+      <div class="strength-label" id="strength-label">Enter a password</div>
+    </div>
+    <div class="fgroup" id="confirm-group">
+      <input type="password" id="su-confirm" placeholder=" " required />
+      <label for="su-confirm">Confirm password</label>
+      <div class="hint">Passwords don't match.</div>
+    </div>
+
+    <button type="submit" class="btn btn-solid" style="width:100%;">Create Account</button>
+    <div class="bottom-link">Already have an account? <a href="login.html">Log in</a></div>
+  </form>
+</div>
+
+<div class="success-overlay" id="success-overlay">
+  <div class="success-box">
+    <div class="success-check">✓</div>
+    <h2>Welcome to CodeMentor AI!</h2>
+    <p>Setting up your dashboard...</p>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+  const pwd = document.getElementById('su-password');
+  const fill = document.getElementById('strength-fill');
+  const label = document.getElementById('strength-label');
+
+  pwd.addEventListener('input', () => {
+    const v = pwd.value;
+    let score = 0;
+    if (v.length >= 8) score++;
+    if (/[A-Z]/.test(v)) score++;
+    if (/[0-9]/.test(v)) score++;
+    if (/[^A-Za-z0-9]/.test(v)) score++;
+    const levels = [
+      { pct: 0,   color: 'var(--line)',    text: 'Enter a password' },
+      { pct: 25,  color: '#ff4fc3',        text: 'Weak' },
+      { pct: 50,  color: '#ff9d4c',        text: 'Fair' },
+      { pct: 75,  color: '#34d3f0',        text: 'Good' },
+      { pct: 100, color: '#4ade80',        text: 'Strong' },
+    ];
+    const lvl = v.length === 0 ? levels[0] : levels[score] || levels[1];
+    fill.style.width = lvl.pct + '%';
+    fill.style.background = lvl.color;
+    label.textContent = lvl.text;
+  });
+
+  const confirm = document.getElementById('su-confirm');
+  const confirmGroup = document.getElementById('confirm-group');
+  function checkMatch(){
+    confirmGroup.classList.toggle('mismatch', confirm.value.length > 0 && confirm.value !== pwd.value);
+  }
+  confirm.addEventListener('input', checkMatch);
+  pwd.addEventListener('input', checkMatch);
+
+  const form = document.getElementById('signup-form');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('su-name').value.trim();
+    const username = document.getElementById('su-username').value.trim();
+    const email = document.getElementById('su-email').value.trim();
+
+    if (!name || !username || !email || !pwd.value){
+      showToast('Please fill in every field.');
+      return;
+    }
+    if (pwd.value !== confirm.value){
+      checkMatch();
+      showToast('Passwords do not match.');
+      return;
+    }
+    // Demo-only flow: no real account-creation endpoint exists on the backend yet
+    // (it currently only exposes /api/chat). This simulates the onboarding UX.
+    document.getElementById('success-overlay').classList.add('show');
+    setTimeout(() => { window.location.href = 'dashboard.html'; }, 1600);
+  });
+</script>
+</body>
+</html>
